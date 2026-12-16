@@ -16,8 +16,8 @@ const pages = {
     contacts: `
         <h2>Контакты</h2>
         <p>Свяжитесь со мной прямо сейчас:</p>
-        <p><b>Email:</b> hello@cyberdesk.io</p>
-        <p><b>Телефон:</b> +7 (999) 123-45-67</p>
+        <p><b>Email:</b> hello@cyberdesk.example (демо)</p>
+        <p><b>Телефон:</b> не указан (демо)</p>
     `
 };
 
