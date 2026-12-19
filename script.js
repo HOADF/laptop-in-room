@@ -16,8 +16,8 @@ const pages = {
     contacts: `
         <h2>Контакты</h2>
         <p>Свяжитесь со мной прямо сейчас:</p>
-        <p><b>Email:</b> hello@cyberdesk.io</p>
-        <p><b>Телефон:</b> +7 (999) 123-45-67</p>
+        <p><b>Email:</b> hello@cyberdesk.example (демо)</p>
+        <p><b>Телефон:</b> не указан (демо)</p>
     `
 };
 
@@ -57,10 +57,10 @@ function openPage(pageKey) {
 }
 
 navItems.forEach(item => {
-    item.addEventListener('click', (e) => openPage(e.target.getAttribute('data-page')));
+    item.addEventListener('click', (e) => openPage(e.currentTarget.getAttribute('data-page')));
 });
 menuItems.forEach(item => {
-    item.addEventListener('click', (e) => openPage(e.target.getAttribute('data-page')));
+    item.addEventListener('click', (e) => openPage(e.currentTarget.getAttribute('data-page')));
 });
 desktopIcons.forEach(icon => {
     icon.addEventListener('click', (e) => openPage(e.currentTarget.getAttribute('data-page')));
@@ -99,10 +99,8 @@ searchInput.addEventListener('input', (e) => {
     if (foundPage) {
         navigateTo(foundPage);
     } else {
-        pageContent.innerHTML = `
-            <h2>Результаты поиска</h2>
-            <p>По запросу <i>"${e.target.value}"</i> ничего не найдено. Попробуйте ввести "услуги" или "контакты".</p>
-        `;
+        pageContent.innerHTML = '<h2>Результаты поиска</h2><p>По запросу <i></i> ничего не найдено. Попробуйте ввести "услуги" или "контакты".</p>';
+        pageContent.querySelector('i').textContent = '"' + e.target.value + '"';
     }
 });
 
